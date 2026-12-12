@@ -9,7 +9,7 @@ Discord: [url=https://discord.gg/EsFyXgVZHT]discord.gg/EsFyXgVZHT[/url]
 
 [center][url=https://www.facebook.com/%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%B2%E0%B8%B0-259705168036493][img width=190]https://snolled37.github.io/mal-list-css/dist/profile/link-facebook.png?v=1[/img][/url] [url=https://x.com/AlexisAnimore][img width=190]https://snolled37.github.io/mal-list-css/dist/profile/link-x.png?v=1[/img][/url] [url=https://animemusicquiz.com][img width=190]https://snolled37.github.io/mal-list-css/dist/profile/link-amq.png?v=1[/img][/url] [url=https://amq-song-stats.vercel.app/][img width=190]https://snolled37.github.io/mal-list-css/dist/profile/link-amqstats.png?v=1[/img][/url][/center]
 
-[center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/stats.png?v=2[/img][/center]
+[center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/stats.png?v=3[/img][/center]
 
 [size=120][b]About my anime scores[/b][/size]
 I use two scores, kept as tags on every title:
@@ -21,18 +21,7 @@ My MAL score is a mix of the two.
 
 [center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/score-guide.png?v=2[/img][/center]
 
-[spoiler="What each MAL score means"]
-[b]10[/b] – Like a 9, but as close to "perfect" as anime gets for me. A masterpiece.
-[b]9[/b] – Great. Only tiny flaws, plus something extra an 8 doesn't have.
-[b]8[/b] – Recommended. Solid basics without many mistakes. My Anime of the Year / of the Season picks are 8+.
-[b]7[/b] – Like an 8 with more flaws, but the good still outweighs the bad.
-[b]6[/b] – The good and the bad are about even.
-[b]5[/b] – Like a 6, but boring.
-[b]4[/b] – More bad than good. Watchable, but I don't recommend it; it's a waste of your time.
-[b]3[/b] – Like a 4 with even less good. Please don't watch it.
-[b]2[/b] – Almost all bad, with one or two interesting points.
-[b]1[/b] – Watching it made me want to hang myself. Only watch it if you enjoy suffering.
-[/spoiler]
+[center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/score-scale.png?v=1[/img][/center]
 
 [size=120][b]My top 10 of each year[/b][/size]
 [spoiler="2024"][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/top10-2024.jpg?v=2[/img][/spoiler]
@@ -58,3 +47,5 @@ My favorite characters: my top 5 waifus and top 5 favorite characters are in the
 [center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/year.png?v=1[/img][/center]
 
 [center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/favourites.png?v=1[/img][/center]
+
+[center][img width=798]https://snolled37.github.io/mal-list-css/dist/profile/records.png?v=1[/img][/center]

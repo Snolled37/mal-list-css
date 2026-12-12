@@ -141,11 +141,38 @@ def studio_data(f: Fetcher, sid: int) -> dict | None:
     return data
 
 
+def minutes(duration: str) -> float | None:
+    """'1 hr. 35 min.' -> 95, '23 min. per ep.' -> 23, '45 sec. per ep.' -> 0.75."""
+    h = re.search(r"(\d+)\s*hr", duration)
+    m = re.search(r"(\d+)\s*min", duration)
+    sec = re.search(r"(\d+)\s*sec", duration)
+    if not (h or m or sec):
+        return None
+    return (int(h.group(1)) * 60 if h else 0) + (int(m.group(1)) if m else 0) + (int(sec.group(1)) / 60 if sec else 0)
+
+
+def related(page: str) -> list[list]:
+    """[[relation, anime_id], ...] from the 'Related Entries' block (tiles + the table below them)."""
+    part = page.split('class="related-entries"', 1)
+    if len(part) < 2:
+        return []
+    block = part[1].split('class="widget-content"', 1)[0]
+    out = []
+    for rel, aid in re.findall(r'class="relation">\s*([A-Za-z ]+?)\s*(?:\([^)]*\))?\s*</div>\s*'
+                               r'<div class="title">\s*<a href="https://myanimelist\.net/anime/(\d+)/', block):
+        out.append([rel, int(aid)])
+    for rel, cell in re.findall(r'<td[^>]*class="ar fw-n borderClass[^"]*">\s*([A-Za-z ]+?):\s*</td>\s*<td[^>]*>(.*?)</td>',
+                                block, re.S):
+        out += [[rel, int(aid)] for aid in re.findall(r'myanimelist\.net/anime/(\d+)/', cell)]
+    return out
+
+
 def detail_data(f: Fetcher, aid: int, kind: str = "anime") -> dict | None:
     """Rank + source (anime) / authors (manga) from the title's own MAL page. Cached 45 days."""
     path = DATA / kind / f"{aid}.json"
     cache = load_cache(path)
-    if not stale(cache, 45):
+    # v2 adds minutes per episode, type and related titles (for the profile's records card)
+    if not stale(cache, 45) and (kind == "manga" or "min" in cache):
         return cache
     page = f.get(f"https://myanimelist.net/{kind}/{aid}")
     if not page:
@@ -157,6 +184,10 @@ def detail_data(f: Fetcher, aid: int, kind: str = "anime") -> dict | None:
     m = re.match(r"#(\d+)", ranked)
     data = {"fetched": TODAY.isoformat(), "rank": int(m.group(1)) if m else None,
             "source": html.unescape(field("Source") or "") or None}
+    if kind == "anime":
+        data["min"] = minutes(field("Duration") or "")
+        data["type"] = field("Type") or None
+        data["related"] = related(page)
     if kind == "manga":  # "Miura, Kentarou (Story & Art), Studio Gaga (Art)" -> names only
         authors = html.unescape(field("Authors") or "")
         data["authors"] = re.sub(r"\s*\([^)]*\)", "", authors).strip(" ,") or None

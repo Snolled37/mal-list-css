@@ -1,0 +1,6 @@
+# My Facebook reviews -> one cover button each in About Me (scripts/build_profile.py --only-reviews)
+# One per line: part of the title, then the link. Add the MAL id if it picks the wrong title:
+#   Bocchi the Rock - https://www.facebook.com/...
+#   86 part 2 #48569 - https://www.facebook.com/...
+# The About Me block to paste is written to paste/about-me-reviews.txt.
+

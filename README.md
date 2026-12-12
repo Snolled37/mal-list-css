@@ -27,3 +27,20 @@ The old setup imported malscraper's `covers/auto`. That mode no longer works, be
 `assets/manga/*.webp` are short cropped loops made from Elaina (Majo no Tabitabi / Wandering Witch) live wallpapers on [moewalls.com](https://moewalls.com): *Elaina in the Snow*, *Drinking Milk Tea*, *Vineyard*, *Drinking Coffee Near Window*, *Butterflies*, *Early Morning*. Used for a personal list page only; all rights belong to the original artists. Ask and they will be removed.
 
 `assets/anime/*.webp` (cropped): live wallpapers from moewalls.com — *Starry Night with Himmel and Frieren* (Frieren), *Makise Kurisu and Rintaro Okabe* (Steins;Gate), *Saki Ayase Doing Homework* (Gimai Seikatsu); stills — Koisuru Asteroid comet scene, an underwater scene from *The Aquatope on White Sand*, and a Fruits Basket illustration by **chibimonkey**. Personal list page only; rights belong to the original artists and studios. Ask and they will be removed.
+
+## AniList sync (MAL -> AniList, daily)
+
+`scripts/sync_anilist.py` copies status, episodes, start/finish dates, the two advanced scores
+("Should Watch?" <- `Should Watch : x/10`, "Review" <- `Review Score : x/10`) and the main score
+(mean of the two when both are rated, else the MAL score) onto AniList, for titles on both lists.
+Without a token it only prints what it would change.
+
+One-time token (valid 1 year):
+1. https://anilist.co/settings/developer -> Create New Client. Redirect URL: `https://anilist.co/api/v2/oauth/pin`
+2. Open `https://anilist.co/api/v2/oauth/authorize?client_id=<CLIENT_ID>&response_type=token`, approve, copy the token.
+3. GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret `ANILIST_TOKEN`.
+
+## Facebook review buttons
+
+Add `title - link` lines to `reviews.txt`, run `python scripts/build_profile.py --only-reviews`,
+then paste `paste/about-me-reviews.txt` into About Me.

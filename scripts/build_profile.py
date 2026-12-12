@@ -6,6 +6,8 @@
   dist/profile/btn-more.png
   dist/profile/stats.png         numbers + top genres + "currently watching" covers  (rebuilt daily)
   dist/profile/score-guide.png   how to read the list: Should ★, Review meter, cover frames
+  dist/profile/score-scale.png   what each MAL score 1-10 means
+  dist/profile/records.png       longest watch, biggest franchise, fastest binge ...  (rebuilt daily)
 
 Font: Verdana (MAL's own body font). Windows ships it; the GitHub Action installs
 ttf-mscorefonts-installer, so no font file lives in this repo.
@@ -177,6 +179,41 @@ def button(label: str, accent: tuple, name: str, w: int = 258) -> None:
 
 
 # ------------------------------------------------------------------ stats
+DETAIL = ROOT / "data" / "anime"
+TIER = {10: GOLDS[1], 9: SILVER[1], 8: COPPER[0]}
+SKIP_TYPES = {"OVA", "Special", "Music", "PV", "CM"}  # highlights: no OVAs, extras or music videos
+
+
+def detail(aid: int) -> dict:
+    try:
+        return json.loads((DETAIL / f"{aid}.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def full_length(a: dict) -> bool:
+    """TV / ONA / movie with 20+ min episodes (movies always pass)."""
+    t = a.get("anime_media_type_string")
+    if t in SKIP_TYPES:
+        return False
+    if t == "Movie":
+        return True
+    m = detail(a["anime_id"]).get("min")
+    return m is None or m >= 20  # unknown length: keep, the next refresh fills it in
+
+
+def highlights(anime: list[dict]) -> tuple[dt.date, list[dict]]:
+    today = dt.date.today()
+    last = (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+    for month in (today.replace(day=1), last):
+        picks = [a for a in anime if a["status"] == 2 and ym(a.get("finish_date_string")) == (month.year, month.month)
+                 and full_length(a)]
+        if picks:
+            picks.sort(key=lambda a: (-(a.get("score") or 0), a.get("finish_date_string") or ""))
+            return month, picks
+    return today, []
+
+
 def fetch_img(url: str, size: tuple[int, int]) -> Image.Image | None:
     try:
         req = urllib.request.Request(cover_url(url), headers={"User-Agent": "mal-list-css"})
@@ -191,7 +228,6 @@ def fetch_img(url: str, size: tuple[int, int]) -> Image.Image | None:
 def stats(user: str) -> None:
     anime, manga = fetch_list(user, "anime"), fetch_list(user, "manga")
     done = [a for a in anime if a["status"] == 2]
-    watching = sorted((a for a in anime if a["status"] == 1), key=lambda a: -(a.get("updated_at") or 0))
     eps = sum(a.get("num_watched_episodes") or 0 for a in anime)
     scored = [a["score"] for a in anime if a.get("score")]
     reviews = []
@@ -232,18 +268,24 @@ def stats(user: str) -> None:
         p.text((x, 90), lab, font(False, 9), MUTED, anchor="ls")
     p.line([(22, 108), (W - 22, 108)], LINE)
 
-    # currently watching (left)
-    p.text((22, 132), "Now watching", font(True, 10), MUTED, anchor="ls")
+    # highlights: normal-length titles I finished this month (last month while this one is empty)
+    month, picks = highlights(anime)
+    p.text((22, 132), f"Finished in {month:%B}", font(True, 10), MUTED, anchor="ls")
     x = 22
-    for a in watching[:7]:
+    for a in picks[:7]:
         im = fetch_img(a.get("anime_image_path") or "", (58, 82))
         if im:
             img.alpha_composite(rounded(im.convert("RGBA"), 4), sc((x, 146)))
         else:
             p.rect((x, 146, x + 58, 228), 4, fill=SURFACE2)
+        if a.get("score"):  # my score as a small tab on the cover
+            p.rect((x + 36, 210, x + 58, 228), 4, fill=BG)
+            p.text((x + 47, 220), str(a["score"]), font(True, 9), TIER.get(a["score"], TEXT), anchor="mm")
         x += 66
-    if not watching:
-        p.text((22, 162), "nothing right now", font(False, 10), MUTED, anchor="ls")
+    if not picks:
+        p.text((22, 162), "nothing finished yet", font(False, 10), MUTED, anchor="ls")
+    elif len(picks) > 7:
+        p.text((x - 8, 132), f"+{len(picks) - 7} more", font(False, 9), MUTED, anchor="rs")
 
     # top genres of completed titles (right)
     gx = 520
@@ -320,6 +362,165 @@ def score_guide() -> None:
     p.text((320, 186), "10 slowly shimmers, 9 gets a passing sheen.", font(False, 9), MUTED, anchor="ls")
     p.text((320, 202), "Hover a title for its MAL score, rank and source.", font(False, 9), MUTED, anchor="ls")
     save(img, "score-guide.png")
+
+
+SCALE = [  # (score, name, what it means) -- my own words from the old About Me text
+    (1, "Suffering", "Only if you enjoy pain."),
+    (2, "Almost all bad", "One or two interesting bits."),
+    (3, "Please don't", "A 4 with even less good."),
+    (4, "Skip it", "More bad than good. Waste of time."),
+    (5, "Boring", "Like a 6, but dull."),
+    (6, "Mixed", "Good and bad about even."),
+    (7, "Good", "Flaws, but the good wins."),
+    (8, "Recommended", "Solid basics, few mistakes."),
+    (9, "Great", "Tiny flaws plus something extra."),
+    (10, "Masterpiece", "As close to perfect as anime gets."),
+]
+
+
+def mix(a: tuple, b: tuple, t: float) -> tuple:
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def score_scale() -> None:
+    H = 252
+    img = canvas(W, H)
+    sky(img, seed=21, n=12, avoid=[(22, 10, 330, 30), (480, 12, 776, 30), (22, 36, 776, 40), (22, 46, 776, 244)])
+    p = Pen(img)
+    p.rect((0, 0, W - 1, H - 1), 10, outline=LINE)
+    p.text((22, 26), "What my MAL scores mean", font(True, 12), TEXT, anchor="ls")
+    p.text((W - 22, 26), "8+ = I recommend it", font(False, 9), MUTED, anchor="rs")
+    p.line([(22, 38), (W - 22, 38)], LINE)
+    rose, slate = (176, 98, 120), (112, 120, 146)
+    colour = {1: rose, 2: mix(rose, slate, .25), 3: mix(rose, slate, .5), 4: mix(rose, slate, .75),
+              5: slate, 6: mix(slate, SKY, .45), 7: SKY, 8: COPPER[0], 9: SILVER[1], 10: GOLDS[1]}
+    gap = 6
+    cw = (W - 44 - 9 * gap) / 10
+    for i, (n, name, note) in enumerate(SCALE):
+        x = 22 + i * (cw + gap)
+        c = colour[n]
+        # block height grows with the score, like a rising bar
+        top = 164 - (36 + 7 * n)
+        p.rect((x, top, x + cw, 164), 5, fill=mix(BG, c, .22), outline=mix(BG, c, .55))
+        p.rect((x, top, x + cw, top + 3), 1, fill=c)
+        p.text((x + cw / 2, top + 29), str(n), font(True, 20), c, anchor="ms")
+        f = font(True, 9)
+        for j, ln in enumerate(wrap(name, f, cw - 4, 2)):
+            p.text((x + cw / 2, 182 + j * 12), ln, f, TEXT, anchor="ms")
+        f = font(False, 8)
+        for j, ln in enumerate(wrap(note, f, cw - 2, 3)):
+            p.text((x + cw / 2, 210 + j * 11), ln, f, MUTED, anchor="ms")
+    # brackets under the groups
+    def bracket(a: int, b: int, label: str, c: tuple) -> None:
+        x0, x1 = 22 + (a - 1) * (cw + gap), 22 + (b - 1) * (cw + gap) + cw
+        p.line([(x0, 54), (x0, 48), (x1, 48), (x1, 54)], c, 1)
+        p.text(((x0 + x1) / 2, 44), label, font(False, 8), c, anchor="ms")
+    bracket(1, 4, "not recommended", colour[2])
+    bracket(8, 10, "recommended · my AOTY / AOTS picks", GOLDS[1])
+    save(img, "score-scale.png")
+
+
+# ------------------------------------------------------------------ records
+FRANCHISE_LINKS = {"Sequel", "Prequel", "Side story", "Parent story", "Alternative version",
+                   "Alternative setting", "Spin-off", "Summary", "Full story"}
+
+
+def franchises(watched: list[dict]) -> list[list[dict]]:
+    """Group my titles that MAL links as sequel/prequel/side story/... (union-find)."""
+    ids = {a["anime_id"]: a for a in watched}
+    parent = {i: i for i in ids}
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for a in watched:
+        for rel, other in detail(a["anime_id"]).get("related") or []:
+            if rel in FRANCHISE_LINKS and other in ids:
+                parent[find(a["anime_id"])] = find(other)
+    groups = collections.defaultdict(list)
+    for i in ids:
+        groups[find(i)].append(ids[i])
+    return list(groups.values())
+
+
+def full_date(s) -> dt.date | None:
+    s = str(s or "")
+    try:
+        return dt.datetime.strptime(s, "%d-%m-%y").date() if re.fullmatch(r"\d\d-\d\d-\d\d", s) else None
+    except ValueError:  # 00 day or month
+        return None
+
+
+def records(user: str) -> None:
+    anime = fetch_list(user, "anime")
+    watched = [a for a in anime if (a.get("num_watched_episodes") or 0) > 0]
+    hours = lambda a: (a.get("num_watched_episodes") or 0) * (detail(a["anime_id"]).get("min") or 0) / 60  # noqa
+    total_h = sum(hours(a) for a in watched)
+    known = sum(1 for a in watched if detail(a["anime_id"]).get("min"))
+
+    tiles = []  # (label, big value, title line, sub line, cover anime)
+    a = max(watched, key=hours)
+    tiles.append(("Longest watch", f"{hours(a):.0f} hours", name_of(a), f"{a['num_watched_episodes']} episodes", a))
+    fr = max(franchises(watched), key=lambda g: sum(x.get("num_watched_episodes") or 0 for x in g))
+    head = min(fr, key=lambda x: full_date(x.get("anime_start_date_string")) or dt.date(2100, 1, 1))
+    tiles.append(("Biggest franchise", f"{sum(x.get('num_watched_episodes') or 0 for x in fr):,} episodes",
+                  name_of(head), f"{len(fr)} entries · {sum(hours(x) for x in fr):.0f} hours", head))
+    movies = [x for x in watched if x.get("anime_media_type_string") == "Movie" and detail(x["anime_id"]).get("min")]
+    if movies:
+        m = max(movies, key=lambda x: detail(x["anime_id"])["min"])
+        mins = detail(m["anime_id"])["min"]
+        tiles.append(("Longest movie", f"{int(mins // 60)} h {int(mins % 60):02d} min", name_of(m),
+                      (m.get("anime_season") or {}).get("year") and f"{m['anime_season']['year']}" or "", m))
+    binge = []
+    for x in anime:
+        s0, s1 = full_date(x.get("start_date_string")), full_date(x.get("finish_date_string"))
+        n = x.get("num_watched_episodes") or 0
+        if x["status"] == 2 and s0 and s1 and s1 >= s0 and n >= 12 and full_length(x):
+            binge.append((n / ((s1 - s0).days + 1), (s1 - s0).days + 1, x))
+    if binge:
+        rate, days, x = max(binge, key=lambda t: (t[0], -t[1]))
+        tiles.append(("Fastest binge", f"{x['num_watched_episodes']} eps in {days} day{'s' * (days > 1)}",
+                      name_of(x), f"{rate:.1f} episodes a day", x))
+        rate, days, x = max(binge, key=lambda t: t[1])
+        tiles.append(("Took me the longest", f"{days:,} days", name_of(x),
+                      f"{x['num_watched_episodes']} episodes, start to finish", x))
+    old = [x for x in watched if full_date(x.get("anime_start_date_string"))]
+    if old:
+        x = min(old, key=lambda x: full_date(x["anime_start_date_string"]))
+        y = full_date(x["anime_start_date_string"]).year
+        y = y - 100 if y > dt.date.today().year else y  # "-yy" dates: 2-digit year
+        tiles.append(("Oldest I've watched", str(y), name_of(x), x.get("anime_media_type_string") or "", x))
+
+    rows = (len(tiles) + 2) // 3
+    H = 54 + rows * 96 + 6
+    img = canvas(W, H)
+    sky(img, seed=77, n=12, avoid=[(22, 10, 330, 30), (430, 12, 776, 30), (22, 36, 776, 40), (22, 46, 776, H - 8)])
+    p = Pen(img)
+    p.rect((0, 0, W - 1, H - 1), 10, outline=LINE)
+    p.text((22, 26), "Records", font(True, 12), TEXT, anchor="ls")
+    days = total_h / 24
+    p.text((W - 22, 26), f"{total_h:,.0f} hours of anime ({days:,.0f} days) · updated {dt.date.today():%d %b %Y}",
+           font(False, 9), MUTED, anchor="rs")
+    p.line([(22, 38), (W - 22, 38)], LINE)
+    tw = (W - 44 - 2 * 14) / 3
+    for i, (label, big, title, sub, cov) in enumerate(tiles):
+        x, y = 22 + (i % 3) * (tw + 14), 50 + (i // 3) * 96
+        p.rect((x, y, x + tw, y + 86), 7, fill=SURFACE)
+        im = fetch_img(cov.get("anime_image_path") or "", (52, 74))
+        if im:
+            img.alpha_composite(rounded(im.convert("RGBA"), 4), sc((x + 6, y + 6)))
+        tx = x + 70
+        p.text((tx, y + 20), label, font(False, 9), MUTED, anchor="ls")
+        p.text((tx, y + 42), big, font(True, 14), PINK, anchor="ls")
+        f = font(True, 9)
+        p.text((tx, y + 60), wrap(title, f, tw - 78, 1)[0], f, TEXT, anchor="ls")
+        if sub:
+            p.text((tx, y + 75), str(sub), font(False, 8), MUTED, anchor="ls")
+    if known < len(watched):
+        print(f"records: episode length known for {known}/{len(watched)} titles so far")
+    save(img, "records.png")
 
 
 # ------------------------------------------------------------------ top 10 of each year
@@ -617,13 +818,59 @@ def favourites(user: str) -> None:
     save(img, "favourites.png")
 
 
+# ------------------------------------------------------------------ Facebook review buttons
+def read_reviews() -> list[tuple[str, str]]:
+    out = []
+    for line in (ROOT / "reviews.txt").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        m = re.fullmatch(r"(.+?)\s+[-|]\s+(https?://\S+)", line)
+        if m and not line.startswith("#"):
+            out.append((m.group(1).strip(), m.group(2)))
+    return out
+
+
+def review_card(a: dict) -> str:
+    w, h = 150, 244
+    img = canvas(w, h, SURFACE)
+    p = Pen(img)
+    im = fetch_img(a.get("anime_image_path") or "", (w, 212))
+    if im:
+        img.alpha_composite(im.convert("RGBA"), (0, 0))
+    p.line([(12, 222), (12, 236)], SKY, 2)
+    p.text((22, 229), "Read my review", font(True, 9), TEXT, anchor="lm")
+    cx, cy = w - 14, 229
+    p.line([(cx - 3, cy - 4), (cx + 1, cy), (cx - 3, cy + 4)], MUTED, 1.5)
+    name = f"review-{a['anime_id']}.jpg"
+    save(rounded(img, 8), name)
+    return name
+
+
+def reviews_all(user: str) -> None:
+    anime = fetch_list(user, "anime")
+    base = "https://snolled37.github.io/mal-list-css/dist/profile/"
+    cells = []
+    for q, url in read_reviews():
+        a = match(q, 0, anime)
+        print(f"  review {q!r:34} -> {a['anime_id'] if a else 'NOT FOUND'} {a.get('anime_title') if a else ''}")
+        if a:
+            cells.append(f"[url={url}][img width=150]{base}{review_card(a)}?v=1[/img][/url]")
+    rows = [" ".join(cells[i:i + 5]) for i in range(0, len(cells), 5)]
+    block = ("[size=120][b]My reviews on Facebook[/b][/size]\n[center]" + "\n".join(rows) + "[/center]\n") if cells else ""
+    (ROOT / "paste" / "about-me-reviews.txt").write_text(block, encoding="utf-8")
+    print(f"reviews: {len(cells)} buttons -> paste/about-me-reviews.txt")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="Snolled")
     ap.add_argument("--only-stats", action="store_true", help="daily run: rebuild just stats.png")
+    ap.add_argument("--only-reviews", action="store_true", help="rebuild the Facebook review buttons from reviews.txt")
     ap.add_argument("--only-top10", action="store_true", help="rebuild just the top-10 images from top10.txt")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    if a.only_reviews:
+        reviews_all(a.user)
+        return 0
     if a.only_top10:
         top10_all(a.user)
         return 0
@@ -636,9 +883,12 @@ def main() -> int:
                                     ("AMQ: Snolled", LAV, "link-amq.png"), ("AMQ song stats", PINK, "link-amqstats.png")):
             button(label, accent, name, w=190)
         score_guide()
+        score_scale()
         top10_all(a.user)
+        reviews_all(a.user)
     stats(a.user)
     year_card(a.user)
+    records(a.user)
     if CREDITS.exists():
         favourites(a.user)
     return 0

@@ -23,14 +23,38 @@ jobs:
         run: python scripts/build_extras.py --user Snolled --max-fetch 60
       - name: Credits of newly completed titles (seiyuu, staff, theme songs)
         run: python scripts/fetch_credits.py --user Snolled --max-fetch 60
+      # The font installer downloads from SourceForge, which sometimes fails while apt still
+      # reports success; then Verdana is missing and the profile step dies. Keep the fonts in the
+      # Actions cache (not in the repo) and retry the download only when the cache is empty.
+      - name: Verdana cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.fonts
+          key: verdana-v1
       - name: Verdana for the profile images (MAL's own font)
         run: |
+          pip install -q pillow
+          if ls ~/.fonts/[Vv]erdana*.ttf >/dev/null 2>&1; then echo "fonts from cache"; exit 0; fi
           echo "ttf-mscorefonts-installer msttcorefonts/accept-mscorefonts-eula select true" | sudo debconf-set-selections
           sudo apt-get update -qq && sudo apt-get install -y -qq ttf-mscorefonts-installer > /dev/null
-          pip install -q pillow
-      - name: Rebuild the daily profile cards (stats, this year, most watched)
+          for i in 1 2 3; do
+            ls /usr/share/fonts/truetype/msttcorefonts/[Vv]erdana*.ttf >/dev/null 2>&1 && break
+            echo "font download failed, retry $i"; sleep 20
+            sudo dpkg-reconfigure -f noninteractive ttf-mscorefonts-installer > /dev/null || true
+          done
+          mkdir -p ~/.fonts && cp /usr/share/fonts/truetype/msttcorefonts/[Vv]erdana*.ttf ~/.fonts/
+          ls ~/.fonts
+      - name: Rebuild the daily profile cards (stats, this year, most watched, records)
+        # a failure here must not stop the covers/extras commit below
+        continue-on-error: true
         run: python scripts/build_profile.py --user Snolled --only-stats
+      - name: Copy MAL changes to AniList (score, advanced scores, status, progress, dates)
+        continue-on-error: true
+        env:
+          ANILIST_TOKEN: ${{ secrets.ANILIST_TOKEN }}
+        run: python scripts/sync_anilist.py --apply
       - name: Commit if changed
+        if: always()
         run: |
           if git diff --quiet -- dist/ data/ && [ -z "$(git ls-files --others --exclude-standard data/ dist/)" ]; then
             echo "nothing changed"
