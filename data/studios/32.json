@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-19",
  "top": [
   {
    "id": 205,
    "title": "Samurai Champloo",
    "img": "https://cdn.myanimelist.net/images/anime/1370/135212.webp",
-   "members": 1374799,
+   "members": 1378694,
    "tv": true
   },
   {
    "id": 6880,
    "title": "Deadman Wonderland",
    "img": "https://cdn.myanimelist.net/images/anime/9/75299.webp",
-   "members": 1332453,
+   "members": 1334764,
    "tv": true
   },
   {
    "id": 790,
    "title": "Ergo Proxy",
    "img": "https://cdn.myanimelist.net/images/anime/1183/136187.webp",
-   "members": 732197,
+   "members": 734999,
    "tv": true
   },
   {
    "id": 8525,
    "title": "Kami nomi zo Shiru Sekai",
    "img": "https://cdn.myanimelist.net/images/anime/2/43361.webp",
-   "members": 671421,
+   "members": 672624,
    "tv": true
   }
  ],
@@ -34,7 +34,7 @@
   "id": 51133,
   "title": "Kami nomi zo Shiru Sekai PV",
   "img": "https://cdn.myanimelist.net/images/anime/1705/121126.webp",
-  "members": 1306,
+  "members": 1316,
   "tv": false
  },
  "count": 35

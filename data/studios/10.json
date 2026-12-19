@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-19",
  "top": [
   {
    "id": 20583,
    "title": "Haikyuu!!",
    "img": "https://cdn.myanimelist.net/images/anime/7/76014.webp",
-   "members": 2213728,
+   "members": 2220348,
    "tv": true
   },
   {
    "id": 13601,
    "title": "Psycho-Pass",
    "img": "https://cdn.myanimelist.net/images/anime/1314/142015.webp",
-   "members": 1772557,
+   "members": 1776658,
    "tv": true
   },
   {
    "id": 28891,
    "title": "Haikyuu!! Second Season",
    "img": "https://cdn.myanimelist.net/images/anime/9/76662.webp",
-   "members": 1593614,
+   "members": 1598060,
    "tv": true
   },
   {
    "id": 32935,
    "title": "Haikyuu!! Karasuno Koukou vs. Shiratorizawa Gakuen Koukou",
    "img": "https://cdn.myanimelist.net/images/anime/7/81992.webp",
-   "members": 1352214,
+   "members": 1356404,
    "tv": true
   }
  ],
  "newest": {
-  "id": 65124,
-  "title": "Uchuu Senkan Yamato √2199",
-  "img": "https://cdn.myanimelist.net/images/anime/1054/160417.webp",
-  "members": 2102,
+  "id": 65617,
+  "title": "Jump+ Shorts",
+  "img": "https://cdn.myanimelist.net/images/anime/1748/161499.webp",
+  "members": 420,
   "tv": false
  },
- "count": 368
+ "count": 370
 }
