@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-20",
  "top": [
   {
    "id": 339,
    "title": "Serial Experiments Lain",
    "img": "https://cdn.myanimelist.net/images/anime/1718/91550.webp",
-   "members": 930288,
+   "members": 935508,
    "tv": true
   },
   {
    "id": 474,
    "title": "Macross Plus",
    "img": "https://cdn.myanimelist.net/images/anime/12/75807.webp",
-   "members": 57840,
+   "members": 58156,
    "tv": false
   },
   {
    "id": 800,
    "title": "NieA Under 7",
    "img": "https://cdn.myanimelist.net/images/anime/8/18922.webp",
-   "members": 44983,
+   "members": 45324,
    "tv": true
   },
   {
    "id": 841,
    "title": "Colorful",
    "img": "https://cdn.myanimelist.net/images/anime/8/19229.webp",
-   "members": 31198,
+   "members": 31323,
    "tv": true
   }
  ],
@@ -34,7 +34,7 @@
   "id": 42228,
   "title": "Junkers Come Here Pilot Film",
   "img": "https://cdn.myanimelist.net/images/anime/1607/108036.webp",
-  "members": 759,
+  "members": 768,
   "tv": false
  },
  "count": 35

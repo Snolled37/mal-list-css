@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-20",
  "top": [
   {
    "id": 6702,
    "title": "Fairy Tail",
    "img": "https://cdn.myanimelist.net/images/anime/5/18179.webp",
-   "members": 1867402,
+   "members": 1871521,
    "tv": true
   },
   {
    "id": 17265,
    "title": "Log Horizon",
    "img": "https://cdn.myanimelist.net/images/anime/5/84004.webp",
-   "members": 1196622,
+   "members": 1198898,
    "tv": true
   },
   {
    "id": 777,
    "title": "Hellsing Ultimate",
    "img": "https://cdn.myanimelist.net/images/anime/1012/143965.webp",
-   "members": 1038682,
+   "members": 1041956,
    "tv": false
   },
   {
    "id": 33502,
    "title": "Shuumatsu Nani Shitemasu ka? Isogashii desu ka? Sukutte Moratte Ii desu ka?",
    "img": "https://cdn.myanimelist.net/images/anime/4/85260.webp",
-   "members": 456429,
+   "members": 458288,
    "tv": true
   }
  ],
  "newest": {
-  "id": 64555,
-  "title": "Murciélago",
-  "img": "https://cdn.myanimelist.net/images/anime/1938/160631.webp",
-  "members": 8044,
-  "tv": true
+  "id": 65616,
+  "title": "Uchuu Senkan Yamato: Kanketsu-hen Zero - Mugen Kouro",
+  "img": "https://cdn.myanimelist.net/images/anime/1867/161495.webp",
+  "members": 834,
+  "tv": false
  },
- "count": 119
+ "count": 120
 }

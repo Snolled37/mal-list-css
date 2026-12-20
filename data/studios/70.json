@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-20",
  "top": [
   {
    "id": 6205,
    "title": "Kämpfer",
    "img": "https://cdn.myanimelist.net/images/anime/5/35423.webp",
-   "members": 307499,
+   "members": 307921,
    "tv": true
   },
   {
    "id": 41103,
    "title": "Koi to Yobu ni wa Kimochi Warui",
    "img": "https://cdn.myanimelist.net/images/anime/1519/110527.webp",
-   "members": 262982,
+   "members": 263530,
    "tv": true
   },
   {
    "id": 54968,
    "title": "Giji Harem",
    "img": "https://cdn.myanimelist.net/images/anime/1607/143547.webp",
-   "members": 245910,
+   "members": 248756,
    "tv": true
   },
   {
    "id": 357,
    "title": "Bokusatsu Tenshi Dokuro-chan",
    "img": "https://cdn.myanimelist.net/images/anime/10/13210.webp",
-   "members": 223841,
+   "members": 224748,
    "tv": false
   }
  ],
@@ -34,7 +34,7 @@
   "id": 62883,
   "title": "Bungou Stray Dogs Wan! 2",
   "img": "https://cdn.myanimelist.net/images/anime/1591/157071.webp",
-  "members": 13201,
+  "members": 13625,
   "tv": true
  },
  "count": 40

@@ -1,40 +1,40 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-20",
  "top": [
   {
    "id": 43814,
    "title": "Deatte 5-byou de Battle",
    "img": "https://cdn.myanimelist.net/images/anime/1145/115565.webp",
-   "members": 245860,
+   "members": 246800,
    "tv": true
   },
   {
    "id": 58445,
    "title": "Sayounara Ryuusei, Konnichiwa Jinsei",
    "img": "https://cdn.myanimelist.net/images/anime/1225/144606.webp",
-   "members": 100574,
+   "members": 101436,
    "tv": true
   },
   {
    "id": 819,
    "title": "Boku wa Imouto ni Koi wo Suru",
    "img": "https://cdn.myanimelist.net/images/anime/1178/121937.webp",
-   "members": 45465,
+   "members": 45523,
    "tv": false
   },
   {
    "id": 1706,
    "title": "Gun Frontier",
    "img": "https://cdn.myanimelist.net/images/anime/5/15442.webp",
-   "members": 12850,
+   "members": 12929,
    "tv": true
   }
  ],
  "newest": {
   "id": 65053,
   "title": "Shin Oishinbo",
-  "img": "https://cdn.myanimelist.net/images/anime/1926/160224.webp",
-  "members": 657,
+  "img": "https://cdn.myanimelist.net/images/anime/1014/161251.webp",
+  "members": 1133,
   "tv": true
  },
  "count": 14

@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-20",
  "top": [
   {
    "id": 38691,
    "title": "Dr. Stone",
    "img": "https://cdn.myanimelist.net/images/anime/1613/102576.webp",
-   "members": 2002088,
+   "members": 2009249,
    "tv": true
   },
   {
    "id": 40852,
    "title": "Dr. Stone: Stone Wars",
    "img": "https://cdn.myanimelist.net/images/anime/1711/110614.webp",
-   "members": 1234273,
+   "members": 1238866,
    "tv": true
   },
   {
    "id": 30015,
    "title": "ReLIFE",
    "img": "https://cdn.myanimelist.net/images/anime/3/82149.webp",
-   "members": 1161798,
+   "members": 1165339,
    "tv": true
   },
   {
    "id": 40839,
    "title": "Kanojo, Okarishimasu",
    "img": "https://cdn.myanimelist.net/images/anime/1902/128382.webp",
-   "members": 1108601,
+   "members": 1111494,
    "tv": true
   }
  ],
  "newest": {
-  "id": 65300,
-  "title": "Shibatsuki Bukken",
-  "img": "https://cdn.myanimelist.net/images/anime/1235/160816.webp",
-  "members": 520,
-  "tv": true
+  "id": 65603,
+  "title": "Meitantei Conan Movie 30: Futari no Sherlock",
+  "img": "https://cdn.myanimelist.net/images/anime/1437/161471.webp",
+  "members": 2036,
+  "tv": false
  },
- "count": 430
+ "count": 431
 }

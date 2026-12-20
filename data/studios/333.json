@@ -1,0 +1,41 @@
+{
+ "fetched": "2026-12-20",
+ "top": [
+  {
+   "id": 23673,
+   "title": "Ookami Shoujo to Kuro Ouji",
+   "img": "https://cdn.myanimelist.net/images/anime/1728/147375.webp",
+   "members": 508817,
+   "tv": true
+  },
+  {
+   "id": 10711,
+   "title": "Plastic Neesan",
+   "img": "https://cdn.myanimelist.net/images/anime/13/76583.webp",
+   "members": 213941,
+   "tv": false
+  },
+  {
+   "id": 30279,
+   "title": "Yuru Yuri San☆Hai!",
+   "img": "https://cdn.myanimelist.net/images/anime/7/76667.webp",
+   "members": 135174,
+   "tv": true
+  },
+  {
+   "id": 31430,
+   "title": "Terra Formars: Revenge",
+   "img": "https://cdn.myanimelist.net/images/anime/9/78566.webp",
+   "members": 99997,
+   "tv": true
+  }
+ ],
+ "newest": {
+  "id": 54062,
+  "title": "Aria the Avvenire Sound Novel",
+  "img": "https://cdn.myanimelist.net/images/anime/1128/132258.webp",
+  "members": 963,
+  "tv": false
+ },
+ "count": 35
+}
