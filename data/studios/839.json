@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-21",
  "top": [
   {
    "id": 42249,
    "title": "Tokyo Revengers",
    "img": "https://cdn.myanimelist.net/images/anime/1839/122012.webp",
-   "members": 1437671,
+   "members": 1443527,
    "tv": true
   },
   {
    "id": 28677,
    "title": "Yamada-kun to 7-nin no Majo",
    "img": "https://cdn.myanimelist.net/images/anime/2/73700.webp",
-   "members": 866986,
+   "members": 870424,
    "tv": true
   },
   {
    "id": 32951,
    "title": "Rokudenashi Majutsu Koushi to Akashic Records",
    "img": "https://cdn.myanimelist.net/images/anime/8/85593.webp",
-   "members": 828591,
+   "members": 831630,
    "tv": true
   },
   {
    "id": 50346,
    "title": "Yofukashi no Uta",
    "img": "https://cdn.myanimelist.net/images/anime/1045/123711.webp",
-   "members": 810349,
+   "members": 816325,
    "tv": true
   }
  ],
  "newest": {
-  "id": 64344,
-  "title": "Juuou Mujin Dandivine",
-  "img": "https://cdn.myanimelist.net/images/anime/1496/160013.webp",
-  "members": 4757,
+  "id": 65785,
+  "title": "Last Boss Shoujo Akari: Watashi yori Tsuyoi Yatsu ni Ai ni Gendai ni Iku",
+  "img": "https://cdn.myanimelist.net/images/anime/1992/162191.webp",
+  "members": 873,
   "tv": true
  },
- "count": 125
+ "count": 127
 }

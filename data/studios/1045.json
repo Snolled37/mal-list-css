@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-21",
  "top": [
   {
    "id": 50663,
    "title": "Poputepipikku 2nd Season",
    "img": "https://cdn.myanimelist.net/images/anime/1237/128067.webp",
-   "members": 51063,
+   "members": 51229,
    "tv": true
   },
   {
    "id": 40358,
    "title": "Gal to Kyouryuu",
    "img": "https://cdn.myanimelist.net/images/anime/1603/111352.webp",
-   "members": 36456,
+   "members": 36530,
    "tv": true
   },
   {
    "id": 48252,
    "title": "Ore, Tsushima",
    "img": "https://cdn.myanimelist.net/images/anime/1916/112514.webp",
-   "members": 20868,
+   "members": 20914,
    "tv": true
   },
   {
    "id": 38068,
    "title": "Poputepipikku Kinen",
    "img": "https://cdn.myanimelist.net/images/anime/1826/129554.webp",
-   "members": 6779,
+   "members": 6798,
    "tv": false
   }
  ],
@@ -34,7 +34,7 @@
   "id": 63288,
   "title": "Baby (Music)",
   "img": "https://cdn.myanimelist.net/images/anime/1193/154950.webp",
-  "members": 407,
+  "members": 440,
   "tv": false
  },
  "count": 10

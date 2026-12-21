@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-21",
  "top": [
   {
    "id": 34280,
    "title": "Gamers!",
    "img": "https://cdn.myanimelist.net/images/anime/4/86828.webp",
-   "members": 711527,
+   "members": 713116,
    "tv": true
   },
   {
    "id": 39463,
    "title": "Gleipnir",
    "img": "https://cdn.myanimelist.net/images/anime/1808/111697.webp",
-   "members": 551854,
+   "members": 553451,
    "tv": true
   },
   {
    "id": 35639,
    "title": "Just Because!",
    "img": "https://cdn.myanimelist.net/images/anime/10/88234.webp",
-   "members": 346797,
+   "members": 347794,
    "tv": true
   },
   {
    "id": 51815,
    "title": "Kubo-san wa Mob wo Yurusanai",
    "img": "https://cdn.myanimelist.net/images/anime/1818/132330.webp",
-   "members": 266504,
+   "members": 268141,
    "tv": true
   }
  ],
  "newest": {
-  "id": 60186,
-  "title": "VSPO!",
-  "img": "https://cdn.myanimelist.net/images/anime/1888/146246.webp",
-  "members": 309,
-  "tv": false
+  "id": 63016,
+  "title": "Girl Crush",
+  "img": "https://cdn.myanimelist.net/images/anime/1649/161479.webp",
+  "members": 3760,
+  "tv": true
  },
- "count": 17
+ "count": 18
 }
