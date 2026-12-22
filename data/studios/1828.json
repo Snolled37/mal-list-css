@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 60371,
    "title": "Seihantai na Kimi to Boku",
    "img": "https://cdn.myanimelist.net/images/anime/1140/154457.webp",
-   "members": 271124,
+   "members": 280808,
    "tv": true
   },
   {
    "id": 38349,
    "title": "Wotaku ni Koi wa Muzukashii OVA",
    "img": "https://cdn.myanimelist.net/images/anime/1892/111383.webp",
-   "members": 239279,
+   "members": 240167,
    "tv": false
   },
   {
    "id": 54790,
    "title": "Undead Girl Murder Farce",
    "img": "https://cdn.myanimelist.net/images/anime/1946/136661.webp",
-   "members": 190753,
+   "members": 191773,
    "tv": true
   },
   {
-   "id": 57810,
-   "title": "Shoushimin Series",
-   "img": "https://cdn.myanimelist.net/images/anime/1164/143459.webp",
-   "members": 150038,
+   "id": 63832,
+   "title": "Seihantai na Kimi to Boku 2nd Season",
+   "img": "https://cdn.myanimelist.net/images/anime/1143/158409.webp",
+   "members": 154285,
    "tv": true
   }
  ],
  "newest": {
-  "id": 63832,
-  "title": "Seihantai na Kimi to Boku 2nd Season",
-  "img": "https://cdn.myanimelist.net/images/anime/1143/158409.webp",
-  "members": 143595,
+  "id": 65463,
+  "title": "Diamond no Kouzai",
+  "img": "https://cdn.myanimelist.net/images/anime/1544/161199.webp",
+  "members": 839,
   "tv": true
  },
- "count": 13
+ "count": 14
 }

@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 49220,
    "title": "Isekai Ojisan",
    "img": "https://cdn.myanimelist.net/images/anime/1743/125204.webp",
-   "members": 443642,
+   "members": 445975,
    "tv": true
   },
   {
    "id": 52367,
    "title": "Isekai Shikkaku",
    "img": "https://cdn.myanimelist.net/images/anime/1252/143457.webp",
-   "members": 250758,
+   "members": 252748,
    "tv": true
   },
   {
    "id": 49605,
    "title": "Ganbare Douki-chan",
    "img": "https://cdn.myanimelist.net/images/anime/1185/117548.webp",
-   "members": 124602,
+   "members": 125051,
    "tv": false
   },
   {
    "id": 60508,
    "title": "Food Court de, Mata Ashita.",
    "img": "https://cdn.myanimelist.net/images/anime/1039/150572.webp",
-   "members": 44894,
+   "members": 45569,
    "tv": true
   }
  ],
@@ -34,7 +34,7 @@
   "id": 60508,
   "title": "Food Court de, Mata Ashita.",
   "img": "https://cdn.myanimelist.net/images/anime/1039/150572.webp",
-  "members": 44894,
+  "members": 45569,
   "tv": true
  },
  "count": 5

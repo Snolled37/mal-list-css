@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 40333,
    "title": "Uzumaki",
    "img": "https://cdn.myanimelist.net/images/anime/1207/146272.webp",
-   "members": 249412,
+   "members": 250301,
    "tv": true
   },
   {
    "id": 51306,
    "title": "C Danchi",
    "img": "https://cdn.myanimelist.net/images/anime/1378/121573.webp",
-   "members": 37160,
+   "members": 37366,
    "tv": true
   },
   {
    "id": 51305,
    "title": "FLCL: Shoegaze",
    "img": "https://cdn.myanimelist.net/images/anime/1540/121528.webp",
-   "members": 24843,
+   "members": 25002,
    "tv": true
   },
   {
    "id": 50267,
    "title": "Irodorimidori",
    "img": "https://cdn.myanimelist.net/images/anime/1635/120395.webp",
-   "members": 12390,
+   "members": 12460,
    "tv": true
   }
  ],
  "newest": {
-  "id": 51306,
-  "title": "C Danchi",
-  "img": "https://cdn.myanimelist.net/images/anime/1378/121573.webp",
-  "members": 37160,
+  "id": 64608,
+  "title": "Toratsugumi: Tsugumi Project",
+  "img": "https://cdn.myanimelist.net/images/anime/1400/161244.webp",
+  "members": 5592,
   "tv": true
  },
- "count": 7
+ "count": 8
 }

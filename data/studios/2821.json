@@ -1,40 +1,40 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 40333,
    "title": "Uzumaki",
    "img": "https://cdn.myanimelist.net/images/anime/1207/146272.webp",
-   "members": 249417,
+   "members": 250301,
    "tv": true
   },
   {
    "id": 63934,
    "title": "Date A Live F: Last Date",
    "img": "https://cdn.myanimelist.net/images/anime/1661/160694.webp",
-   "members": 17775,
+   "members": 19465,
    "tv": false
   },
   {
    "id": 54294,
    "title": "Dog Signal",
    "img": "https://cdn.myanimelist.net/images/anime/1507/139161.webp",
-   "members": 8978,
+   "members": 9021,
    "tv": true
   },
   {
-   "id": 48701,
-   "title": "Peleliu: Rakuen no Guernica",
-   "img": "https://cdn.myanimelist.net/images/anime/1454/152635.webp",
-   "members": 3502,
-   "tv": false
+   "id": 61461,
+   "title": "Tenkaichi: Nihon Saikyou Bugeisha Ketteisen",
+   "img": "https://cdn.myanimelist.net/images/anime/1280/159482.webp",
+   "members": 3593,
+   "tv": true
   }
  ],
  "newest": {
   "id": 63934,
   "title": "Date A Live F: Last Date",
   "img": "https://cdn.myanimelist.net/images/anime/1661/160694.webp",
-  "members": 17775,
+  "members": 19465,
   "tv": false
  },
  "count": 6

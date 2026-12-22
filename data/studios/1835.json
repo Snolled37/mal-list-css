@@ -1,41 +1,41 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 37779,
    "title": "Yakusoku no Neverland",
    "img": "https://cdn.myanimelist.net/images/anime/1830/118780.webp",
-   "members": 2192115,
+   "members": 2199153,
    "tv": true
   },
   {
    "id": 37450,
    "title": "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
    "img": "https://cdn.myanimelist.net/images/anime/1301/93586.webp",
-   "members": 2006096,
+   "members": 2013931,
    "tv": true
   },
   {
    "id": 50265,
    "title": "Spy x Family",
    "img": "https://cdn.myanimelist.net/images/anime/1441/122795.webp",
-   "members": 1950109,
+   "members": 1960358,
    "tv": true
   },
   {
    "id": 35849,
    "title": "Darling in the FranXX",
    "img": "https://cdn.myanimelist.net/images/anime/1614/90408.webp",
-   "members": 1852521,
+   "members": 1859098,
    "tv": true
   }
  ],
  "newest": {
-  "id": 65350,
-  "title": "Spy x Family Season 4",
-  "img": "https://cdn.myanimelist.net/images/anime/1806/160941.webp",
-  "members": 18891,
-  "tv": true
+  "id": 65351,
+  "title": "Spy x Family Movie 2",
+  "img": "https://cdn.myanimelist.net/images/anime/1420/162226.webp",
+  "members": 29629,
+  "tv": false
  },
- "count": 102
+ "count": 104
 }

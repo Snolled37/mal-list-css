@@ -1,32 +1,32 @@
 {
- "fetched": "2026-11-09",
+ "fetched": "2026-12-22",
  "top": [
   {
    "id": 46102,
    "title": "Odd Taxi",
    "img": "https://cdn.myanimelist.net/images/anime/1981/113348.webp",
-   "members": 527189,
+   "members": 530493,
    "tv": true
   },
   {
    "id": 50653,
    "title": "Odd Taxi Movie: In the Woods",
    "img": "https://cdn.myanimelist.net/images/anime/1390/120708.webp",
-   "members": 48727,
+   "members": 48928,
    "tv": false
   },
   {
    "id": 51308,
    "title": "Yoku",
    "img": "https://cdn.myanimelist.net/images/anime/1807/121603.webp",
-   "members": 2349,
+   "members": 2356,
    "tv": false
   },
   {
    "id": 37787,
    "title": "Space Bug",
    "img": "https://cdn.myanimelist.net/images/anime/1063/94832.webp",
-   "members": 1062,
+   "members": 1066,
    "tv": true
   }
  ],
@@ -34,7 +34,7 @@
   "id": 63599,
   "title": "Chidori",
   "img": "https://cdn.myanimelist.net/images/anime/1967/155755.webp",
-  "members": 181,
+  "members": 186,
   "tv": false
  },
  "count": 20
