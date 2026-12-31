@@ -1,0 +1,41 @@
+{
+ "fetched": "2026-12-31",
+ "top": [
+  {
+   "id": 56285,
+   "title": "Ninja Kamui",
+   "img": "https://cdn.myanimelist.net/images/anime/1142/141351.webp",
+   "members": 204630,
+   "tv": true
+  },
+  {
+   "id": 56055,
+   "title": "Monsters: Ippyaku Sanjou Hiryuu Jigoku",
+   "img": "https://cdn.myanimelist.net/images/anime/1119/149725.webp",
+   "members": 53687,
+   "tv": false
+  },
+  {
+   "id": 59435,
+   "title": "Undead Unluck: Winter-hen",
+   "img": "https://cdn.myanimelist.net/images/anime/1388/153772.webp",
+   "members": 37204,
+   "tv": false
+  },
+  {
+   "id": 59204,
+   "title": "Magic Knight Rayearth (2026)",
+   "img": "https://cdn.myanimelist.net/images/anime/1564/162257.webp",
+   "members": 25691,
+   "tv": true
+  }
+ ],
+ "newest": {
+  "id": 62931,
+  "title": "Death Stranding: Isolations",
+  "img": "https://cdn.myanimelist.net/images/anime/1542/160764.webp",
+  "members": 3492,
+  "tv": false
+ },
+ "count": 8
+}
