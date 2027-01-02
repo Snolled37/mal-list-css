@@ -1,39 +1,39 @@
 {
- "fetched": "2026-12-26",
+ "fetched": "2027-01-02",
  "items": [
   {
    "id": 61987,
    "title": "Kusuriya no Hitorigoto 3rd Season",
    "img": "https://cdn.myanimelist.net/images/anime/1028/160277.webp",
-   "members": 264860,
+   "members": 273198,
    "tv": true
   },
   {
    "id": 61967,
    "title": "Black Clover 2nd Season",
    "img": "https://cdn.myanimelist.net/images/anime/1857/160133.webp",
-   "members": 201636,
+   "members": 211546,
    "tv": true
   },
   {
    "id": 64340,
    "title": "Tempal: Item no Chikara",
    "img": "https://cdn.myanimelist.net/images/anime/1386/160022.webp",
-   "members": 130299,
-   "tv": true
-  },
-  {
-   "id": 53913,
-   "title": "Tensei shitara Ken deshita II",
-   "img": "https://cdn.myanimelist.net/images/anime/1255/162295.webp",
-   "members": 129118,
+   "members": 140380,
    "tv": true
   },
   {
    "id": 63293,
    "title": "Hotaru no Yomeiri",
    "img": "https://cdn.myanimelist.net/images/anime/1172/159893.webp",
-   "members": 124377,
+   "members": 132420,
+   "tv": true
+  },
+  {
+   "id": 53913,
+   "title": "Tensei shitara Ken deshita II",
+   "img": "https://cdn.myanimelist.net/images/anime/1255/162295.webp",
+   "members": 131556,
    "tv": true
   }
  ]
